@@ -15,7 +15,7 @@
         </match>
       </li>
 
-      <!-- Core - fill in pits, first in Deconstruct -->
+      <!-- Filling in pits comes first in Deconstruct -->
       <li Class="PatchOperationConditional">
         <xpath>/Defs/WorkGiverDef[defName="FillIn"]</xpath>
         <match Class="PatchOperationSequence">
@@ -36,7 +36,6 @@
         </match>
       </li>
 
-      <!-- Core - uninstall, deconstruct, clear space for blueprints, remove roofs, floors and foundations -->
       <li Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="Uninstall" or defName="DeconstructForBlueprint" or defName="RemoveRoofs" or defName="Deconstruct" or defName="ConstructRemoveFloors" or defName="ConstructRemoveFoundations"]/workType</xpath>
         <value>
@@ -44,7 +43,6 @@
         </value>
       </li>
 
-      <!-- Vehicle Framework - disassemble vehicles -->
       <li MayRequire="SmashPhil.VehicleFramework" Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="DisassembleVehicle"]/workType</xpath>
         <value>

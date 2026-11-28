@@ -5,9 +5,7 @@ using Verse;
 
 namespace DivisionOfLabor.SearchAndRescue
 {
-    /// <summary>
-    /// Search and Rescue falls back to the Field Rescue priority for each of its jobs; it falls back to the job's own work type (Doctor or Nurse) instead.
-    /// </summary>
+    /// <summary>Falls back to each job's own work type (Doctor or Nurse) instead of Field Rescue.</summary>
     [HarmonyPatch]
     public static class Patch_Compatibility_DetailedWorkPriority
     {

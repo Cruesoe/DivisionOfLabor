@@ -5,9 +5,6 @@ using Verse;
 
 namespace DivisionOfLabor.WorkTab
 {
-    /// <summary>
-    /// Draws rotated Work tab header labels and returns the label rect and the matrix it was drawn under.
-    /// </summary>
     public static class LabelDrawer
     {
         private static readonly Color LabelColor = new Color(0.8f, 0.8f, 0.8f);

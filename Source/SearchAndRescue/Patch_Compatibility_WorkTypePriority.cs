@@ -6,9 +6,7 @@ using Verse;
 
 namespace DivisionOfLabor.SearchAndRescue
 {
-    /// <summary>
-    /// Search and Rescue reads a pawn's Field Rescue priority to decide who responds; it reads the more urgent of Doctor and Nurse instead.
-    /// </summary>
+    /// <summary>Reads the more urgent of Doctor and Nurse instead of Field Rescue to decide who responds.</summary>
     [HarmonyPatch]
     public static class Patch_Compatibility_WorkTypePriority
     {

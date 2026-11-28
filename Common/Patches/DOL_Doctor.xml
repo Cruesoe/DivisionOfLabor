@@ -11,7 +11,7 @@
         </value>
       </li>
 
-      <!-- Core - tending to self comes first, emergencies before the rest -->
+      <!-- Tending to self comes first, emergencies before the rest -->
       <li Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="DoctorTendToSelfEmergency"]/priorityInType</xpath>
         <value>
@@ -25,7 +25,7 @@
         </value>
       </li>
 
-      <!-- Core - tend to animals ahead of operations -->
+      <!-- Tending to animals comes ahead of operations -->
       <li Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="DoctorTendToAnimals"]/priorityInType</xpath>
         <value>

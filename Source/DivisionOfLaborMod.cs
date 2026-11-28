@@ -5,9 +5,6 @@ using Verse;
 
 namespace DivisionOfLabor
 {
-    /// <summary>
-    /// Loads the mod settings and applies the Work tab patches.
-    /// </summary>
     public class DivisionOfLaborMod : Mod
     {
         public DivisionOfLaborMod(ModContentPack content) : base(content)

@@ -6,9 +6,7 @@ using Verse;
 
 namespace DivisionOfLabor.WorkTab
 {
-    /// <summary>
-    /// Header height, priority range and per-column label text for the Work tab, rebuilt with the table.
-    /// </summary>
+    /// <summary>Header height, priority range and label text for the Work tab, rebuilt with the table.</summary>
     public static class HeaderCache
     {
         public const int MinPriority = 0;
@@ -49,7 +47,6 @@ namespace DivisionOfLabor.WorkTab
             MinHeaderHeight = Mathf.CeilToInt(longest + GenUI.GapTiny);
         }
 
-        // Labels are drawn in the small font, so they are measured in it.
         private static HeaderLabel Measure(WorkTypeDef workType)
         {
             GameFont font = Text.Font;

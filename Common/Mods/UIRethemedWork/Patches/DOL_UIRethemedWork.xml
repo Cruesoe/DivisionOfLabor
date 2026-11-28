@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
-  <!-- [LFS] UI Rethemed - Work: its templates get this mod's work types at the priority of the job each came from -->
   <!-- Work types from other mods are listed too; one that isn't loaded is kept by the template and does nothing -->
 
   <!-- Nurse and Haul+ start active, so templates that don't list them already give them the default 3 -->

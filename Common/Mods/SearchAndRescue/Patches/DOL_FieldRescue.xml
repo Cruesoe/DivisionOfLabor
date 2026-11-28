@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
-  <!-- Search and Rescue - fold the Field Rescue work type into Doctor and Nurse; its priority checks read theirs (Source/SearchAndRescue) -->
+  <!-- Search and Rescue - Field Rescue jobs move into Doctor and Nurse; its priority checks are patched in Source/SearchAndRescue -->
   <!-- Treatment jobs join Doctor above its own jobs, below tending to self; evacuation and capture join Nurse above rescuing -->
   <!-- Work mechs keep using Search and Rescue's own mech jobs, so the moved jobs stay humanlike-only -->
   <Operation Class="PatchOperationSequence">
     <operations>
 
-      <!-- Doctor -->
       <li Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="SAR_TreatMarked" or defName="SAR_RepairMarkedMech" or defName="SAR_SupportiveCareMarkedNursing"]/priorityInType</xpath>
         <value>
@@ -27,7 +26,6 @@
         </value>
       </li>
 
-      <!-- Nurse -->
       <li Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="SAR_RescueMarkedHauling"]/priorityInType</xpath>
         <value>

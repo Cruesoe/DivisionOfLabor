@@ -5,9 +5,7 @@ using Verse;
 
 namespace DivisionOfLabor.SearchAndRescue
 {
-    /// <summary>
-    /// Search and Rescue's Field Rescue work type, folded into Doctor and Nurse; null when Search and Rescue isn't loaded. Resolved once per session.
-    /// </summary>
+    /// <summary>Search and Rescue's Field Rescue work type; null without Search and Rescue. Resolved once per session.</summary>
     [StaticConstructorOnStartup]
     internal static class FieldRescue
     {
@@ -15,9 +13,7 @@ namespace DivisionOfLabor.SearchAndRescue
 
         public static readonly WorkTypeDef Nurse = DefDatabase<WorkTypeDef>.GetNamed("DOL_Nurse");
 
-        /// <summary>
-        /// Finds a static method on Search and Rescue's Compatibility class, or null when the mod or method is missing.
-        /// </summary>
+        /// <summary>Null when Search and Rescue or the method is missing.</summary>
         public static MethodBase? CompatibilityMethod(string name, params System.Type[] parameters)
         {
             if (!ModsConfig.IsActive("CH4AcKO3.SearchAndRescue"))
@@ -33,9 +29,7 @@ namespace DivisionOfLabor.SearchAndRescue
             return method;
         }
 
-        /// <summary>
-        /// The more urgent of two work priorities, where 0 is off.
-        /// </summary>
+        /// <summary>The more urgent of two work priorities, where 0 is off.</summary>
         public static int Best(int a, int b)
         {
             if (a <= 0)

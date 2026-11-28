@@ -6,9 +6,7 @@ using Verse.Sound;
 
 namespace DivisionOfLabor.WorkTab.Patches
 {
-    /// <summary>
-    /// Scrolling over a priority box cycles the priority, or toggles the work type when manual priorities are off.
-    /// </summary>
+    /// <summary>Scrolling over a priority box cycles the priority, or toggles the work type when manual priorities are off.</summary>
     [HarmonyPatch(typeof(PawnColumnWorker_WorkPriority), nameof(PawnColumnWorker_WorkPriority.DoCell))]
     public static class Patch_PawnColumnWorker_WorkPriority_DoCell
     {

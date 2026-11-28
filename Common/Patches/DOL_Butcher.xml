@@ -15,7 +15,6 @@
         </match>
       </li>
 
-      <!-- Core - butcher table bills -->
       <li Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="DoBillsButcherFlesh"]/workType</xpath>
         <value>

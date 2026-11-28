@@ -7,9 +7,7 @@ using Verse.Sound;
 
 namespace DivisionOfLabor.WorkTab.Patches
 {
-    /// <summary>
-    /// Draws Work tab headers in the chosen orientation, keeping vanilla sorting, clicking and tooltips.
-    /// </summary>
+    /// <summary>Keeps vanilla sorting, clicking and tooltips.</summary>
     [HarmonyPatch(typeof(PawnColumnWorker_WorkPriority), nameof(PawnColumnWorker_WorkPriority.DoHeader))]
     public static class Patch_PawnColumnWorker_WorkPriority_DoHeader
     {
