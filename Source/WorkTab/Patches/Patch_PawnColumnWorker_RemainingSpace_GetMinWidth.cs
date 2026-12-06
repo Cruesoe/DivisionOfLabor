@@ -4,9 +4,7 @@ using UnityEngine;
 
 namespace DivisionOfLabor.WorkTab.Patches
 {
-    /// <summary>
-    /// Leaves room after the last Work tab column for the overhang of the inclined labels.
-    /// </summary>
+    /// <summary>Leaves room after the last column for the overhang of the inclined labels.</summary>
     [HarmonyPatch(typeof(PawnColumnWorker_RemainingSpace), nameof(PawnColumnWorker_RemainingSpace.GetMinWidth))]
     public static class Patch_PawnColumnWorker_RemainingSpace_GetMinWidth
     {

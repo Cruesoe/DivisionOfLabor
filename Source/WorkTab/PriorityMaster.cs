@@ -4,9 +4,7 @@ using Verse;
 
 namespace DivisionOfLabor.WorkTab
 {
-    /// <summary>
-    /// Reads Priority Master's priority range by reflection; null when the mod is not active.
-    /// </summary>
+    /// <summary>Priority Master's priority range, read by reflection; null when the mod is not active.</summary>
     internal static class PriorityMaster
     {
         private static readonly string[] PackageIds = { "Lauriichen.PriorityMod", "Lauriichan.PriorityMaster" };

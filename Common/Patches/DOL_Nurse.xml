@@ -15,7 +15,6 @@
         </match>
       </li>
 
-      <!-- Core - rescue downed allies -->
       <li Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="DoctorRescue"]/workType</xpath>
         <value>
@@ -29,7 +28,7 @@
         </value>
       </li>
 
-      <!-- Core - take patients to bed for operations; the vanilla Doctor job stays -->
+      <!-- The vanilla Doctor job for taking patients to bed stays -->
       <li Class="PatchOperationAdd">
         <xpath>/Defs</xpath>
         <value>
@@ -48,7 +47,6 @@
         </value>
       </li>
 
-      <!-- Core - feed patients and prisoners -->
       <li Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="DoctorFeedHumanlikes" or defName="FeedPrisoner" or defName="DeliverFoodToPrisoner"]/workType</xpath>
         <value>
@@ -56,7 +54,6 @@
         </value>
       </li>
 
-      <!-- Biotech - feed hemogen to patients and deliver it to prisoners -->
       <li MayRequire="Ludeon.RimWorld.Biotech" Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="FeedHemogen" or defName="DeliverHemogenToPrisoner"]/workType</xpath>
         <value>
@@ -70,7 +67,6 @@
         </value>
       </li>
 
-      <!-- Dubs Bad Hygiene - administer fluids -->
       <li MayRequire="Dubwise.DubsBadHygiene" Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="DBHAdministerFluids" or defName="DBHAdministerFluidsWarden"]/workType</xpath>
         <value>
@@ -84,7 +80,6 @@
         </value>
       </li>
 
-      <!-- Core - feed animal patients -->
       <li Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="DoctorFeedAnimals"]/workType</xpath>
         <value>
@@ -98,7 +93,6 @@
         </value>
       </li>
 
-      <!-- Dubs Bad Hygiene - wash patients and children, clean bedpans -->
       <li MayRequire="Dubwise.DubsBadHygiene" Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="washChild" or defName="washPatient" or defName="DocCleanBedpan"]/workType</xpath>
         <value>
@@ -112,7 +106,6 @@
         </value>
       </li>
 
-      <!-- Core - visit the sick -->
       <li Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="VisitSickPawn"]/workType</xpath>
         <value>

@@ -15,7 +15,6 @@
         </match>
       </li>
 
-      <!-- Core - fix broken-down buildings and repair damage -->
       <li Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="FixBrokenDownBuilding" or defName="Repair"]/workType</xpath>
         <value>
@@ -23,7 +22,6 @@
         </value>
       </li>
 
-      <!-- Vanilla Gravship Expanded - maintain gravship structure -->
       <li MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="VGE_MaintainGrav"]/workType</xpath>
         <value>
@@ -31,7 +29,6 @@
         </value>
       </li>
 
-      <!-- Vehicle Framework - repair vehicles -->
       <li MayRequire="SmashPhil.VehicleFramework" Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="RepairVehicle"]/workType</xpath>
         <value>

@@ -19,7 +19,6 @@
             <priorityInType>140</priorityInType>
           </value>
         </li>
-        <!-- The work type is now empty, so hide it -->
         <li Class="PatchOperationAdd">
           <xpath>/Defs/WorkTypeDef[defName="DarkStudy"]</xpath>
           <value>

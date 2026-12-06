@@ -5,9 +5,6 @@ using Verse;
 
 namespace DivisionOfLabor
 {
-    /// <summary>
-    /// Work tab header orientation and scroll-wheel priorities.
-    /// </summary>
     public class DivisionOfLaborSettings : ModSettings
     {
         private const float RowHeight = 30f;
@@ -79,7 +76,6 @@ namespace DivisionOfLabor
             list.Gap(6f);
         }
 
-        // Label on the left, control area on the right; the whole row highlights and shows the tooltip.
         private static Rect LabeledRow(Listing_Standard list, string label, string tip)
         {
             Rect row = list.GetRect(RowHeight);
@@ -91,7 +87,6 @@ namespace DivisionOfLabor
             return row.RightPart(1f - LabelWidthPct);
         }
 
-        // Grey explanatory line under the row above it.
         private static void DescriptionRow(Listing_Standard list, string text)
         {
             float height = Text.CalcHeight(text, list.ColumnWidth - 4f);

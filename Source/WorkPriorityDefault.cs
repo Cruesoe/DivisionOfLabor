@@ -3,9 +3,7 @@ using Verse;
 
 namespace DivisionOfLabor
 {
-    /// <summary>
-    /// Turns on the Work tab's manual priorities when a new game starts; loaded games keep their setting.
-    /// </summary>
+    /// <summary>Turns on manual priorities when a new game starts; loaded games keep their setting.</summary>
     public class WorkPriorityDefault : GameComponent
     {
         // RimWorld instantiates game components with the owning Game.

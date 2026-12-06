@@ -2,9 +2,6 @@ using UnityEngine;
 
 namespace DivisionOfLabor.WorkTab
 {
-    /// <summary>
-    /// A work type's header label, its stacked form and their sizes in the small font.
-    /// </summary>
     public sealed class HeaderLabel
     {
         public readonly string Text;

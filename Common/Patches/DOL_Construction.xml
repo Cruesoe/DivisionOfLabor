@@ -11,7 +11,7 @@
         </value>
       </li>
 
-      <!-- Core - smoothing is Construction's lowest job, walls before floors -->
+      <!-- Smoothing is Construction's lowest job, walls before floors -->
       <li Class="PatchOperationReplace">
         <xpath>/Defs/WorkGiverDef[defName="ConstructSmoothWalls"]/priorityInType</xpath>
         <value>

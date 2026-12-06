@@ -3,9 +3,6 @@ using RimWorld;
 
 namespace DivisionOfLabor.WorkTab.Patches
 {
-    /// <summary>
-    /// Makes Work tab headers tall enough for the longest rotated label.
-    /// </summary>
     [HarmonyPatch(typeof(PawnColumnWorker_WorkPriority), nameof(PawnColumnWorker_WorkPriority.GetMinHeaderHeight))]
     public static class Patch_PawnColumnWorker_WorkPriority_GetMinHeaderHeight
     {

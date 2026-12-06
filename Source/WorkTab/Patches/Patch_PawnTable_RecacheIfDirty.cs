@@ -3,9 +3,7 @@ using RimWorld;
 
 namespace DivisionOfLabor.WorkTab.Patches
 {
-    /// <summary>
-    /// Recalculates the header height and priority range before the Work tab is rebuilt, so the rebuild sizes the headers with them.
-    /// </summary>
+    /// <summary>Recalculates the header height and priority range before the Work tab rebuild sizes the headers.</summary>
     [HarmonyPatch(typeof(PawnTable), "RecacheIfDirty")]
     public static class Patch_PawnTable_RecacheIfDirty
     {
