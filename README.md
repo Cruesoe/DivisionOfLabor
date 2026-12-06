@@ -43,3 +43,7 @@ Safe to add to an existing save. Incompatible with Complex Jobs, Nurse Job, Smoo
 ## Credits
 
 The Work tab headers and scroll-wheel priorities come from [Compact Work Tab](https://github.com/emipa606/CompactWorkTab) by CaptainArbitrary, continued by Mlie, used under the MIT license.
+
+## Discord
+
+Questions, bug reports and suggestions are welcome on [Discord](https://discord.gg/3Sfwq5C7np).
