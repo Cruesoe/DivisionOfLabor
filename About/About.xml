@@ -67,4 +67,7 @@ The Work tab headers and scroll-wheel priorities come from Compact Work Tab by C
     <li>SmashPhil.VehicleFramework</li>
     <li>vanillaexpanded.gravship</li>
   </loadAfter>
+  <loadBefore>
+    <li>VanillaExpanded.VCEF</li>
+  </loadBefore>
 </ModMetaData>
