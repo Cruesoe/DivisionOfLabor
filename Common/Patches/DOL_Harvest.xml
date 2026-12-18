@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <Operation Class="DivisionOfLabor.PatchOperationSettingGated">
+    <setting>SplitHarvest</setting>
+    <match Class="PatchOperationSequence">
+      <operations>
+
+        <!-- Above Growing, so harvesting still comes before sowing at the same priority, as it does within Growing -->
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs</xpath>
+          <value>
+            <WorkTypeDef>
+              <defName>DOL_Harvest</defName>
+              <labelShort>harvest</labelShort>
+              <pawnLabel>Harvester</pawnLabel>
+              <gerundLabel>harvesting</gerundLabel>
+              <description>Harvest crops when they're ready.</description>
+              <verb>Harvest</verb>
+              <naturalPriority>750</naturalPriority>
+              <requireCapableColonist>true</requireCapableColonist>
+              <relevantSkills>
+                <li>Plants</li>
+              </relevantSkills>
+              <workTags>
+                <li>ManualSkilled</li>
+                <li>PlantWork</li>
+                <li>Commoner</li>
+                <li>AllWork</li>
+              </workTags>
+            </WorkTypeDef>
+          </value>
+        </li>
+
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/WorkGiverDef[defName="GrowerHarvest"]/workType</xpath>
+          <value>
+            <workType>DOL_Harvest</workType>
+          </value>
+        </li>
+
+        <!-- Biotech - mechs that can grow can also harvest -->
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef/race/mechEnabledWorkTypes[li="Growing"]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThingDef/race/mechEnabledWorkTypes[li="Growing"]</xpath>
+            <value>
+              <li>DOL_Harvest</li>
+            </value>
+          </match>
+        </li>
+
+        <!-- Same minimum age as Growing (7) -->
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef[defName="Human"]/race/lifeStageWorkSettings</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThingDef[defName="Human"]/race/lifeStageWorkSettings</xpath>
+            <value>
+              <DOL_Harvest>7</DOL_Harvest>
+            </value>
+          </match>
+        </li>
+
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

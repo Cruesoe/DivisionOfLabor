@@ -8,6 +8,7 @@ Splits RimWorld's broadest work types into focused jobs, so you can assign speci
 - **Butcher** — butcher table bills, for meat and kibble.
 - **Deconstruct** — deconstructing, uninstalling, clearing space for blueprints, filling in pits, and removing floors, roofs and foundations.
 - **Repair** — repairing and fixing broken-down buildings. Construction keeps building.
+- **Harvest** (optional, off by default) — harvesting crops gets its own priority, separate from sowing. Turned on in the mod settings; it applies after restarting the game.
 
 ## Tidier Work tab
 
@@ -34,7 +35,7 @@ Folded in rather than left as separate columns:
 - **VE Gravship** — gravship maintenance joins Repair.
 - **Guarding Pawns + Keyz Allow Utilities** — finishing off joins guard duty.
 
-UI Rethemed - Work's templates include the new work types: Nurse for doctors and wardens, Butcher for cooks and fishers, and Repair and Deconstruct for builders and miners. Diplomacy (These Are Our People), shopkeeping (RimMarket) and Haul+ (Keyz Allow Utilities) are added too.
+UI Rethemed - Work's templates include the new work types: Nurse for doctors and wardens, Butcher for cooks and fishers, Repair and Deconstruct for builders and miners, and Harvest for farmers and ranchers. Diplomacy (These Are Our People), shopkeeping (RimMarket) and Haul+ (Keyz Allow Utilities) are added too.
 
 ## Compatibility
 

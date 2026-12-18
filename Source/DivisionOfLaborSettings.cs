@@ -25,11 +25,18 @@ namespace DivisionOfLabor
 
         public static bool UseScrollWheel = true;
         public static HeaderOrientation HeaderOrientation = HeaderOrientation.Inclined;
+        // Read by the XML patches at startup; changing it takes a restart.
+        public static bool SplitHarvest;
+
+        private static bool? harvestActive;
+
+        private static bool HarvestActive => harvestActive ??= DefDatabase<WorkTypeDef>.GetNamedSilentFail("DOL_Harvest") != null;
 
         public override void ExposeData()
         {
             Scribe_Values.Look(ref UseScrollWheel, "UseScrollWheel", true);
             Scribe_Values.Look(ref HeaderOrientation, "HeaderOrientation", HeaderOrientation.Inclined);
+            Scribe_Values.Look(ref SplitHarvest, "SplitHarvest", false);
             base.ExposeData();
         }
 
@@ -54,12 +61,21 @@ namespace DivisionOfLabor
             TooltipHandler.TipRegion(scroll, "DOL_UseScrollWheelTip".Translate());
             Widgets.CheckboxLabeled(scroll.ContractedBy(2f, 3f), "DOL_UseScrollWheel".Translate(), ref UseScrollWheel);
 
+            Header(list, "DOL_SectionWorkTypes".Translate());
+
+            Rect harvest = list.GetRect(RowHeight);
+            Widgets.DrawHighlightIfMouseover(harvest);
+            TooltipHandler.TipRegion(harvest, "DOL_SplitHarvestTip".Translate());
+            Widgets.CheckboxLabeled(harvest.ContractedBy(2f, 3f), "DOL_SplitHarvest".Translate(), ref SplitHarvest);
+            DescriptionRow(list, SplitHarvest == HarvestActive ? "DOL_AppliesOnRestart".Translate() : "DOL_RestartToApply".Translate());
+
             list.End();
 
             if (Widgets.ButtonText(resetRect, "DOL_ResetAll".Translate()))
             {
                 UseScrollWheel = true;
                 HeaderOrientation = HeaderOrientation.Inclined;
+                SplitHarvest = false;
             }
         }
 
