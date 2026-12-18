@@ -44,6 +44,21 @@
     </value>
   </Operation>
 
+  <!-- Harvest exists only with harvesting split from growing; it matches Growing -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Farmer"]/work</xpath>
+    <value>
+      <DOL_Harvest>2</DOL_Harvest>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Rancher"]/work</xpath>
+    <value>
+      <DOL_Harvest>3</DOL_Harvest>
+    </value>
+  </Operation>
+
   <!-- Keyz' Allow Utilities: Haul+ matches Hauling -->
   <Operation Class="PatchOperationAdd">
     <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Hauler"]/work</xpath>
