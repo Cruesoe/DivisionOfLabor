@@ -47,14 +47,25 @@ namespace DivisionOfLabor
                 return;
             }
             harvestPrioritiesSet = true;
-            foreach (Pawn pawn in new List<Pawn>(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction))
+            PlaySettings settings = Find.PlaySettings;
+            bool useWorkPriorities = settings.useWorkPriorities;
+            // With manual priorities off, GetPriority shows every active work type as 3 rather than its stored value.
+            settings.useWorkPriorities = true;
+            try
             {
-                Pawn_WorkSettings? work = pawn.workSettings;
-                if (work == null || !work.EverWork || pawn.WorkTypeIsDisabled(harvest) || work.GetPriority(harvest) != 0)
+                foreach (Pawn pawn in new List<Pawn>(PawnsFinder.AllMapsWorldAndTemporary_Alive))
                 {
-                    continue;
+                    Pawn_WorkSettings? work = pawn.workSettings;
+                    if (pawn.Faction != Faction.OfPlayer || work == null || !work.EverWork || pawn.WorkTypeIsDisabled(harvest) || work.GetPriority(harvest) != 0)
+                    {
+                        continue;
+                    }
+                    work.SetPriority(harvest, work.GetPriority(WorkTypeDefOf.Growing));
                 }
-                work.SetPriority(harvest, work.GetPriority(WorkTypeDefOf.Growing));
+            }
+            finally
+            {
+                settings.useWorkPriorities = useWorkPriorities;
             }
         }
 
