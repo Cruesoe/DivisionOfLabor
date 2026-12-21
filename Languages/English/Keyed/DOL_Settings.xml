@@ -14,4 +14,9 @@
   <DOL_HeaderVerticalRotatedTip>Stacks the first letters of each header top to bottom. Suits languages with fixed-width characters, such as Chinese.</DOL_HeaderVerticalRotatedTip>
   <DOL_HeaderHorizontal>Horizontal</DOL_HeaderHorizontal>
   <DOL_HeaderHorizontalTip>Leaves the headers as the game draws them.</DOL_HeaderHorizontalTip>
+  <DOL_SectionWorkTypes>Work types</DOL_SectionWorkTypes>
+  <DOL_SplitHarvest>Split harvesting from growing</DOL_SplitHarvest>
+  <DOL_SplitHarvestTip>Adds a Harvest work type, so harvesting crops gets its own priority, separate from sowing. It sits just before Grow, so at the same priority pawns still harvest before they sow.\n\nIn a game that already exists, each pawn starts with their Grow priority for Harvest.</DOL_SplitHarvestTip>
+  <DOL_AppliesOnRestart>Applies after restarting the game.</DOL_AppliesOnRestart>
+  <DOL_RestartToApply>Restart the game to apply this change.</DOL_RestartToApply>
 </LanguageData>
