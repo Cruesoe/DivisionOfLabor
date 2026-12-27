@@ -39,6 +39,41 @@
           </value>
         </li>
 
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/WorkTypeDef[defName="Growing"]/labelShort</xpath>
+          <value>
+            <labelShort>sow</labelShort>
+          </value>
+        </li>
+
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/WorkTypeDef[defName="Growing"]/pawnLabel</xpath>
+          <value>
+            <pawnLabel>Sower</pawnLabel>
+          </value>
+        </li>
+
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/WorkTypeDef[defName="Growing"]/gerundLabel</xpath>
+          <value>
+            <gerundLabel>sowing</gerundLabel>
+          </value>
+        </li>
+
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/WorkTypeDef[defName="Growing"]/description</xpath>
+          <value>
+            <description>Sow crops, plant seeds, and replant trees.</description>
+          </value>
+        </li>
+
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/WorkTypeDef[defName="Growing"]/verb</xpath>
+          <value>
+            <verb>Sow</verb>
+          </value>
+        </li>
+
         <!-- Biotech - mechs that can grow can also harvest -->
         <li Class="PatchOperationConditional">
           <xpath>/Defs/ThingDef/race/mechEnabledWorkTypes[li="Growing"]</xpath>

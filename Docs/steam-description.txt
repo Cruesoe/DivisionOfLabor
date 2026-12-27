@@ -6,7 +6,7 @@
 [*][b]Butcher[/b] covers butcher table bills, for meat and kibble.
 [*][b]Deconstruct[/b] covers deconstructing, uninstalling, clearing space for blueprints, filling in pits, and removing floors, roofs and foundations.
 [*][b]Repair[/b] covers repairing and fixing broken-down buildings, while Construction keeps building.
-[*][b]Harvest[/b] (optional, off by default): turn it on in the mod settings to give harvesting crops its own priority, separate from sowing. It applies after restarting the game.
+[*][b]Harvest[/b] (optional, off by default): turn it on in the mod settings to give harvesting crops its own priority, separate from sowing, and rename Grow to Sow. It applies after restarting the game.
 [/list]
 
 [h2]Tidier Work tab[/h2]
