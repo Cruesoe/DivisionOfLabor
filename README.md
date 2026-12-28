@@ -8,7 +8,7 @@ Splits RimWorld's broadest work types into focused jobs, so you can assign speci
 - **Butcher** — butcher table bills, for meat and kibble.
 - **Deconstruct** — deconstructing, uninstalling, clearing space for blueprints, filling in pits, and removing floors, roofs and foundations.
 - **Repair** — repairing and fixing broken-down buildings. Construction keeps building.
-- **Harvest** (optional, off by default) — harvesting crops gets its own priority, separate from sowing. Turned on in the mod settings; it applies after restarting the game.
+- **Harvest** (optional, off by default) — harvesting crops gets its own priority, separate from sowing, and Grow is renamed Sow. Turned on in the mod settings; it applies after restarting the game.
 
 ## Tidier Work tab
 
