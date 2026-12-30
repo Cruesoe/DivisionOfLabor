@@ -82,11 +82,12 @@
     </match>
   </Operation>
 
-  <!-- Keyz' Allow Utilities: Haul+ matches Hauling -->
+  <!-- Keyz' Allow Utilities: Haul+ matches Hauling. Childcare starts active, so 0 turns it off -->
   <Operation Class="PatchOperationAdd">
     <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Hauler"]/work</xpath>
     <value>
       <KAU_UrgentHaul>2</KAU_UrgentHaul>
+      <Childcare>0</Childcare>
     </value>
   </Operation>
 
