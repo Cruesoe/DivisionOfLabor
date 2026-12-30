@@ -90,6 +90,16 @@
     </value>
   </Operation>
 
+  <!-- Generalist gives every unlisted job 3; 0 turns one off -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Generalist"]/work</xpath>
+    <value>
+      <Doctor>0</Doctor>
+      <Cooking>0</Cooking>
+      <DOL_Harvest>0</DOL_Harvest>
+    </value>
+  </Operation>
+
   <!-- Biotech and Odyssey templates: there only while the DLC is active -->
   <Operation Class="PatchOperationAdd">
     <success>Always</success>
