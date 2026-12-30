@@ -4,7 +4,7 @@
   <!-- Work types from other mods are listed too; one that isn't loaded is kept by the template and does nothing -->
 
   <!-- Nurse and Haul+ start active, so templates that don't list them already give them the default 3 -->
-  <!-- These Are Our People and RimMarket: diplomacy and shopkeeping go with Warden's social work -->
+  <!-- These Are Our People, RimMarket and Colony Manager Redux: diplomacy, shopkeeping and trading go with Warden's social work -->
   <Operation Class="PatchOperationAdd">
     <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Doctor"]/work</xpath>
     <value>
@@ -18,6 +18,15 @@
       <DOL_Nurse>2</DOL_Nurse>
       <TAOP_Diplomacy>2</TAOP_Diplomacy>
       <RimMarket_Shopkeeping>3</RimMarket_Shopkeeping>
+      <ManagedTrading>3</ManagedTrading>
+    </value>
+  </Operation>
+
+  <!-- Colony Manager Redux -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Researcher"]/work</xpath>
+    <value>
+      <Managing>3</Managing>
     </value>
   </Operation>
 
@@ -44,7 +53,7 @@
     </value>
   </Operation>
 
-  <!-- Harvest exists only with harvesting split from growing; it matches Growing -->
+  <!-- Harvest exists only with harvesting split from growing; only the farmer harvests -->
   <Operation Class="PatchOperationAdd">
     <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Farmer"]/work</xpath>
     <value>
@@ -52,11 +61,25 @@
     </value>
   </Operation>
 
-  <Operation Class="PatchOperationAdd">
-    <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Rancher"]/work</xpath>
-    <value>
-      <DOL_Harvest>3</DOL_Harvest>
-    </value>
+  <!-- With harvesting split off, Growing is only sowing; it matches Plant Cutting -->
+  <Operation Class="DivisionOfLabor.PatchOperationSettingGated">
+    <setting>SplitHarvest</setting>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Cook"]/work</xpath>
+          <value>
+            <Growing>4</Growing>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Hauler"]/work</xpath>
+          <value>
+            <Growing>3</Growing>
+          </value>
+        </li>
+      </operations>
+    </match>
   </Operation>
 
   <!-- Keyz' Allow Utilities: Haul+ matches Hauling -->
@@ -67,7 +90,15 @@
     </value>
   </Operation>
 
-  <!-- Odyssey template: there only while the DLC is active -->
+  <!-- Biotech and Odyssey templates: there only while the DLC is active -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Caregiver"]/work</xpath>
+    <value>
+      <DOL_Butcher>3</DOL_Butcher>
+    </value>
+  </Operation>
+
   <Operation Class="PatchOperationAdd">
     <success>Always</success>
     <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Fisher"]/work</xpath>

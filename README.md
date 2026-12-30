@@ -35,7 +35,7 @@ Folded in rather than left as separate columns:
 - **VE Gravship** — gravship maintenance joins Repair.
 - **Guarding Pawns + Keyz Allow Utilities** — finishing off joins guard duty.
 
-UI Rethemed - Work's templates include the new work types: Nurse for doctors and wardens, Butcher for cooks and fishers, Repair and Deconstruct for builders and miners, and Harvest for farmers and ranchers. Diplomacy (These Are Our People), shopkeeping (RimMarket) and Haul+ (Keyz Allow Utilities) are added too.
+UI Rethemed - Work's templates include the new work types: Nurse for doctors and wardens, Butcher for cooks, caregivers and fishers, Repair and Deconstruct for builders and miners, and Harvest for farmers. With harvesting split off, cooks and haulers also sow. Diplomacy (These Are Our People), shopkeeping (RimMarket), managing and trading (Colony Manager Redux) and Haul+ (Keyz Allow Utilities) are added too.
 
 ## Compatibility
 
