@@ -27,6 +27,8 @@ Supported mods are folded in rather than left as separate columns: Hospitality, 
 
 UI Rethemed - Work's templates include the new work types, plus diplomacy, shopkeeping, managing, trading and Haul+ from These Are Our People, RimMarket, Colony Manager Redux and Keyz' Allow Utilities.
 
+With Keyed Job Priorities, Colony Manager Redux no longer shifts colonists' priorities when another mod adds a job.
+
 Safe to add to an existing save. Incompatible with Complex Jobs, Nurse Job, Smooth Walls then Floor, and Compact Work Tab, which is built in.
 
 The Work tab headers and scroll-wheel priorities come from Compact Work Tab by CaptainArbitrary, continued by Mlie, used under the MIT license.</description>

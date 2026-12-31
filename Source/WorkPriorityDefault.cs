@@ -7,6 +7,8 @@ namespace DivisionOfLabor
     /// <summary>Turns on manual priorities when a new game starts (loaded games keep their setting), and gives a game that first loads with harvesting or surgery split off each pawn's Growing or Doctor priority for it.</summary>
     public class WorkPriorityDefault : GameComponent
     {
+        public const string KeyedJobPriorities = "stampysakai.keyedpriorities";
+
         private bool harvestPrioritiesSet;
         private bool surgeonPrioritiesSet;
 
@@ -63,7 +65,7 @@ namespace DivisionOfLabor
             surgeonPrioritiesSet = surgeon != null;
             // The game saves priorities by position, and Surgeon comes after Harvest, so adding or removing Harvest misplaces both.
             // Keyed Job Priorities saves them by name instead.
-            bool misplaced = surgeonWasSet && harvestWasSet != harvestPrioritiesSet && !ModsConfig.IsActive("stampysakai.keyedpriorities");
+            bool misplaced = surgeonWasSet && harvestWasSet != harvestPrioritiesSet && !ModsConfig.IsActive(KeyedJobPriorities);
             if (harvest != null && !harvestWasSet)
             {
                 CopyPriorities(WorkTypeDefOf.Growing, harvest, misplaced);

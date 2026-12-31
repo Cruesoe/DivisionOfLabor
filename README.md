@@ -42,7 +42,7 @@ UI Rethemed - Work's templates include the new work types: Nurse for doctors and
 
 ## Compatibility
 
-Safe to add to an existing save. Incompatible with Complex Jobs, Nurse Job, Smooth Walls then Floor, and Compact Work Tab, which is built in. Also works with Priority Master, Work Manager and Grouped Pawns Lists.
+Safe to add to an existing save. Incompatible with Complex Jobs, Nurse Job, Smooth Walls then Floor, and Compact Work Tab, which is built in. With Keyed Job Priorities, Colony Manager Redux no longer shifts colonists' priorities when another mod adds a job. Also works with Priority Master, Work Manager and Grouped Pawns Lists.
 
 ## Credits
 
