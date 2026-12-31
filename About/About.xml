@@ -22,7 +22,7 @@ Tidier Work tab:
   Column headers are tilted so more work types fit on screen; the mod settings can turn them vertical, stack them, or leave them flat.
   Scroll over a priority box to change it.
 
-Supported mods are folded in rather than left as separate columns: Hospitality, Therapy, Simple Improve, Recycle This, Vanilla Books Expanded, Dubs Bad Hygiene, Search and Rescue, Vehicle Framework, VE Gravship, and Guarding Pawns with Keyz' Allow Utilities.
+Supported mods are folded in rather than left as separate columns: Hospitality, Therapy, Simple Improve, Recycle This, Vanilla Books Expanded, Misc. Training, Dubs Bad Hygiene, Search and Rescue, Vehicle Framework, VE Gravship, and Guarding Pawns with Keyz' Allow Utilities.
 
 UI Rethemed - Work's templates include the new work types, plus diplomacy, shopkeeping, managing, trading and Haul+ from These Are Our People, RimMarket, Colony Manager Redux and Keyz' Allow Utilities.
 
@@ -65,6 +65,7 @@ The Work tab headers and scroll-wheel priorities come from Compact Work Tab by C
     <li>keyz182.KeyzAllowUtilities</li>
     <li>Thek.GuardingP</li>
     <li>VanillaExpanded.VBooksE</li>
+    <li>Haplo.Miscellaneous.Training</li>
     <li>SmashPhil.VehicleFramework</li>
     <li>vanillaexpanded.gravship</li>
   </loadAfter>

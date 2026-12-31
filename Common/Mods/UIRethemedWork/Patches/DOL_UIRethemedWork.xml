@@ -98,6 +98,7 @@
       <Doctor>0</Doctor>
       <Cooking>0</Cooking>
       <DOL_Harvest>0</DOL_Harvest>
+      <MiscTraining_CombatTraining>0</MiscTraining_CombatTraining>
     </value>
   </Operation>
 
