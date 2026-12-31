@@ -29,13 +29,14 @@ Folded in rather than left as separate columns:
 - **Simple Improve** — improving joins Construction as its lowest job.
 - **Recycle This** — recycling and destroying join Crafting.
 - **Vanilla Books Expanded** — writing moves next to Art.
+- **Misc. Training** — training moves to the end, after Research.
 - **Dubs Bad Hygiene** — patient care joins Nurse.
 - **Search and Rescue** — field rescue treatment joins Doctor, and evacuation and capture join Nurse.
 - **Vehicle Framework** — vehicle repair and disassembly join Repair and Deconstruct.
 - **VE Gravship** — gravship maintenance joins Repair.
 - **Guarding Pawns + Keyz Allow Utilities** — finishing off joins guard duty.
 
-UI Rethemed - Work's templates include the new work types: Nurse for doctors and wardens, Butcher for cooks, caregivers and fishers, Repair and Deconstruct for builders and miners, and Harvest for farmers. With harvesting split from growing, cooks and haulers also sow. Generalists leave doctoring, cooking and harvesting to others, and haulers leave childcare. Diplomacy (These Are Our People), shopkeeping (RimMarket), managing and trading (Colony Manager Redux) and Haul+ (Keyz Allow Utilities) are added too.
+UI Rethemed - Work's templates include the new work types: Nurse for doctors and wardens, Butcher for cooks, caregivers and fishers, Repair and Deconstruct for builders and miners, and Harvest for farmers. With harvesting split from growing, cooks and haulers also sow. Generalists leave doctoring, cooking, harvesting and Misc. Training's combat training to others, and haulers leave childcare. Diplomacy (These Are Our People), shopkeeping (RimMarket), managing and trading (Colony Manager Redux) and Haul+ (Keyz Allow Utilities) are added too.
 
 ## Compatibility
 

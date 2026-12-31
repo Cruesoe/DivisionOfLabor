@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Misc. Training - move training to the end, after Research -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/WorkTypeDef[defName="MiscTraining_CombatTraining"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>/Defs/WorkTypeDef[defName="MiscTraining_CombatTraining"]/naturalPriority</xpath>
+      <value>
+        <naturalPriority>10</naturalPriority>
+      </value>
+    </match>
+  </Operation>
+
+</Patch>
