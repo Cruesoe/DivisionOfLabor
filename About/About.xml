@@ -12,6 +12,7 @@ New work types:
   Deconstruct - deconstructing, uninstalling, clearing space for blueprints, filling in pits, and removing floors, roofs and foundations.
   Repair - repairing and fixing broken-down buildings. Construction keeps building.
   Harvest (optional, off by default) - harvesting crops gets its own priority, separate from sowing, and Grow is renamed Sow. Turned on in the mod settings; it applies after restarting the game.
+  Surgeon (optional, off by default) - operating on people and animals gets its own priority, separate from tending, which stays with Doctor. Turned on in the mod settings; it applies after restarting the game.
 
 Tidier Work tab:
   Fishing sits next to Hunting, and plant cutting next to Growing.
@@ -22,7 +23,7 @@ Tidier Work tab:
   Column headers are tilted so more work types fit on screen; the mod settings can turn them vertical, stack them, or leave them flat.
   Scroll over a priority box to change it.
 
-Supported mods are folded in rather than left as separate columns: Hospitality, Therapy, Simple Improve, Recycle This, Vanilla Books Expanded, Misc. Training, Dubs Bad Hygiene, Search and Rescue, Vehicle Framework, VE Gravship, and Guarding Pawns with Keyz' Allow Utilities.
+Supported mods are folded in rather than left as separate columns: Hospitality, Therapy, Simple Improve, Recycle This, Vanilla Books Expanded, Misc. Training, Capture Expansion, Asimov, Dubs Bad Hygiene, Search and Rescue, Vehicle Framework, VE Gravship, and Guarding Pawns with Keyz' Allow Utilities.
 
 UI Rethemed - Work's templates include the new work types, plus diplomacy, shopkeeping, managing, trading and Haul+ from These Are Our People, RimMarket, Colony Manager Redux and Keyz' Allow Utilities.
 

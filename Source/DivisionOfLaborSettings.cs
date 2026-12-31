@@ -25,18 +25,23 @@ namespace DivisionOfLabor
 
         public static bool UseScrollWheel = true;
         public static HeaderOrientation HeaderOrientation = HeaderOrientation.Inclined;
-        // Read by the XML patches at startup; changing it takes a restart.
+        // Read by the XML patches at startup; changing them takes a restart.
         public static bool SplitHarvest;
+        public static bool SplitSurgery;
 
         private static bool? harvestActive;
+        private static bool? surgeonActive;
 
         private static bool HarvestActive => harvestActive ??= DefDatabase<WorkTypeDef>.GetNamedSilentFail("DOL_Harvest") != null;
+
+        private static bool SurgeonActive => surgeonActive ??= DefDatabase<WorkTypeDef>.GetNamedSilentFail("DOL_Surgeon") != null;
 
         public override void ExposeData()
         {
             Scribe_Values.Look(ref UseScrollWheel, "UseScrollWheel", true);
             Scribe_Values.Look(ref HeaderOrientation, "HeaderOrientation", HeaderOrientation.Inclined);
             Scribe_Values.Look(ref SplitHarvest, "SplitHarvest", false);
+            Scribe_Values.Look(ref SplitSurgery, "SplitSurgery", false);
             base.ExposeData();
         }
 
@@ -63,11 +68,8 @@ namespace DivisionOfLabor
 
             Header(list, "DOL_SectionWorkTypes".Translate());
 
-            Rect harvest = list.GetRect(RowHeight);
-            Widgets.DrawHighlightIfMouseover(harvest);
-            TooltipHandler.TipRegion(harvest, "DOL_SplitHarvestTip".Translate());
-            Widgets.CheckboxLabeled(harvest.ContractedBy(2f, 3f), "DOL_SplitHarvest".Translate(), ref SplitHarvest);
-            DescriptionRow(list, SplitHarvest == HarvestActive ? "DOL_AppliesOnRestart".Translate() : "DOL_RestartToApply".Translate());
+            WorkTypeRow(list, "DOL_SplitHarvest".Translate(), "DOL_SplitHarvestTip".Translate(), ref SplitHarvest, HarvestActive);
+            WorkTypeRow(list, "DOL_SplitSurgery".Translate(), "DOL_SplitSurgeryTip".Translate(), ref SplitSurgery, SurgeonActive);
 
             list.End();
 
@@ -76,7 +78,17 @@ namespace DivisionOfLabor
                 UseScrollWheel = true;
                 HeaderOrientation = HeaderOrientation.Inclined;
                 SplitHarvest = false;
+                SplitSurgery = false;
             }
+        }
+
+        private static void WorkTypeRow(Listing_Standard list, string label, string tip, ref bool value, bool active)
+        {
+            Rect row = list.GetRect(RowHeight);
+            Widgets.DrawHighlightIfMouseover(row);
+            TooltipHandler.TipRegion(row, tip);
+            Widgets.CheckboxLabeled(row.ContractedBy(2f, 3f), label, ref value);
+            DescriptionRow(list, value == active ? "DOL_AppliesOnRestart".Translate() : "DOL_RestartToApply".Translate());
         }
 
         private static void Header(Listing_Standard list, string label)

@@ -4,10 +4,11 @@ using Verse;
 
 namespace DivisionOfLabor
 {
-    /// <summary>Turns on manual priorities when a new game starts (loaded games keep their setting), and gives a game that first loads with harvesting split off each pawn's Growing priority for it.</summary>
+    /// <summary>Turns on manual priorities when a new game starts (loaded games keep their setting), and gives a game that first loads with harvesting or surgery split off each pawn's Growing or Doctor priority for it.</summary>
     public class WorkPriorityDefault : GameComponent
     {
         private bool harvestPrioritiesSet;
+        private bool surgeonPrioritiesSet;
 
         // RimWorld instantiates game components with the owning Game.
         public WorkPriorityDefault(Game game)
@@ -18,6 +19,7 @@ namespace DivisionOfLabor
         {
             base.ExposeData();
             Scribe_Values.Look(ref harvestPrioritiesSet, "harvestPrioritiesSet");
+            Scribe_Values.Look(ref surgeonPrioritiesSet, "surgeonPrioritiesSet");
         }
 
         public override void StartedNewGame()
@@ -30,6 +32,7 @@ namespace DivisionOfLabor
                 settings.useWorkPriorities = true;
             }
             harvestPrioritiesSet = Harvest != null;
+            surgeonPrioritiesSet = Surgeon != null;
         }
 
         public override void LoadedGame()
@@ -37,16 +40,26 @@ namespace DivisionOfLabor
             base.LoadedGame();
 
             WorkTypeDef? harvest = Harvest;
-            if (harvest == null)
+            WorkTypeDef? surgeon = Surgeon;
+            bool harvestWasSet = harvestPrioritiesSet;
+            bool surgeonWasSet = surgeonPrioritiesSet;
+            harvestPrioritiesSet = harvest != null;
+            surgeonPrioritiesSet = surgeon != null;
+            // The game saves priorities by position, and Surgeon comes after Harvest, so adding or removing Harvest misplaces both.
+            // Keyed Job Priorities saves them by name instead.
+            bool misplaced = surgeonWasSet && harvestWasSet != harvestPrioritiesSet && !ModsConfig.IsActive("stampysakai.keyedpriorities");
+            if (harvest != null && !harvestWasSet)
             {
-                harvestPrioritiesSet = false;
-                return;
+                CopyPriorities(WorkTypeDefOf.Growing, harvest, misplaced);
             }
-            if (harvestPrioritiesSet)
+            if (surgeon != null && (!surgeonWasSet || misplaced))
             {
-                return;
+                CopyPriorities(WorkTypeDefOf.Doctor, surgeon, true);
             }
-            harvestPrioritiesSet = true;
+        }
+
+        private static void CopyPriorities(WorkTypeDef from, WorkTypeDef to, bool overwrite)
+        {
             PlaySettings settings = Find.PlaySettings;
             bool useWorkPriorities = settings.useWorkPriorities;
             // With manual priorities off, GetPriority shows every active work type as 3 rather than its stored value.
@@ -56,11 +69,11 @@ namespace DivisionOfLabor
                 foreach (Pawn pawn in new List<Pawn>(PawnsFinder.AllMapsWorldAndTemporary_Alive))
                 {
                     Pawn_WorkSettings? work = pawn.workSettings;
-                    if (pawn.Faction != Faction.OfPlayer || work == null || !work.EverWork || pawn.WorkTypeIsDisabled(harvest) || work.GetPriority(harvest) != 0)
+                    if (pawn.Faction != Faction.OfPlayer || work == null || !work.EverWork || pawn.WorkTypeIsDisabled(to) || (!overwrite && work.GetPriority(to) != 0))
                     {
                         continue;
                     }
-                    work.SetPriority(harvest, work.GetPriority(WorkTypeDefOf.Growing));
+                    work.SetPriority(to, work.GetPriority(from));
                 }
             }
             finally
@@ -70,5 +83,7 @@ namespace DivisionOfLabor
         }
 
         private static WorkTypeDef? Harvest => DefDatabase<WorkTypeDef>.GetNamedSilentFail("DOL_Harvest");
+
+        private static WorkTypeDef? Surgeon => DefDatabase<WorkTypeDef>.GetNamedSilentFail("DOL_Surgeon");
     }
 }

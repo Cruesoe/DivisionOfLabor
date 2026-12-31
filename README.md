@@ -9,6 +9,7 @@ Splits RimWorld's broadest work types into focused jobs, so you can assign speci
 - **Deconstruct** — deconstructing, uninstalling, clearing space for blueprints, filling in pits, and removing floors, roofs and foundations.
 - **Repair** — repairing and fixing broken-down buildings. Construction keeps building.
 - **Harvest** (optional, off by default) — harvesting crops gets its own priority, separate from sowing, and Grow is renamed Sow. Turned on in the mod settings; it applies after restarting the game.
+- **Surgeon** (optional, off by default) — operating on people and animals gets its own priority, separate from tending, which stays with Doctor. Turned on in the mod settings; it applies after restarting the game.
 
 ## Tidier Work tab
 
@@ -30,13 +31,14 @@ Folded in rather than left as separate columns:
 - **Recycle This** — recycling and destroying join Crafting.
 - **Vanilla Books Expanded** — writing moves next to Art.
 - **Misc. Training** — training moves to the end, after Research.
+- **Capture Expansion** and **Asimov** — with surgery split from doctoring, operations on held prisoners and automatons join Surgeon.
 - **Dubs Bad Hygiene** — patient care joins Nurse.
 - **Search and Rescue** — field rescue treatment joins Doctor, and evacuation and capture join Nurse.
 - **Vehicle Framework** — vehicle repair and disassembly join Repair and Deconstruct.
 - **VE Gravship** — gravship maintenance joins Repair.
 - **Guarding Pawns + Keyz Allow Utilities** — finishing off joins guard duty.
 
-UI Rethemed - Work's templates include the new work types: Nurse for doctors and wardens, Butcher for cooks, caregivers and fishers, Repair and Deconstruct for builders and miners, and Harvest for farmers. With harvesting split from growing, cooks and haulers also sow. Generalists leave doctoring, cooking, harvesting and Misc. Training's combat training to others, and haulers leave childcare. Diplomacy (These Are Our People), shopkeeping (RimMarket), managing and trading (Colony Manager Redux) and Haul+ (Keyz Allow Utilities) are added too.
+UI Rethemed - Work's templates include the new work types: Nurse for doctors and wardens, Surgeon for doctors, Butcher for cooks, caregivers and fishers, Repair and Deconstruct for builders and miners, and Harvest for farmers. With harvesting split from growing, cooks and haulers also sow. Generalists leave doctoring, surgery, cooking, harvesting and Misc. Training's combat training to others, and haulers leave childcare. Diplomacy (These Are Our People), shopkeeping (RimMarket), managing and trading (Colony Manager Redux) and Haul+ (Keyz Allow Utilities) are added too.
 
 ## Compatibility
 
