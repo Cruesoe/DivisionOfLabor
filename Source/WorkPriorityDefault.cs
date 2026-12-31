@@ -22,6 +22,22 @@ namespace DivisionOfLabor
             Scribe_Values.Look(ref surgeonPrioritiesSet, "surgeonPrioritiesSet");
         }
 
+        /// <summary>While a save loads, how many more of the optional work types there are than when it was saved; 0 once loaded.</summary>
+        public static int WorkTypesAdded()
+        {
+            WorkPriorityDefault? component = Current.Game?.GetComponent<WorkPriorityDefault>();
+            if (component == null)
+            {
+                return 0;
+            }
+            return Change(component.harvestPrioritiesSet, Harvest) + Change(component.surgeonPrioritiesSet, Surgeon);
+        }
+
+        private static int Change(bool wasSet, WorkTypeDef? workType)
+        {
+            return (workType != null ? 1 : 0) - (wasSet ? 1 : 0);
+        }
+
         public override void StartedNewGame()
         {
             base.StartedNewGame();
