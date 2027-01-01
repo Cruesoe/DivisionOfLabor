@@ -17,6 +17,8 @@
   <DOL_SectionWorkTypes>Work types</DOL_SectionWorkTypes>
   <DOL_SplitHarvest>Split harvesting from growing</DOL_SplitHarvest>
   <DOL_SplitHarvestTip>Adds a Harvest work type, so harvesting crops gets its own priority, separate from sowing, and renames Grow to Sow. Harvest sits just before Sow, so at the same priority pawns still harvest before they sow.\n\nIn a game that already exists, each pawn starts with their Grow priority for Harvest.</DOL_SplitHarvestTip>
+  <DOL_SplitSurgery>Split surgery from doctoring</DOL_SplitSurgery>
+  <DOL_SplitSurgeryTip>Adds a Surgeon work type, so operating on people and animals gets its own priority, separate from tending. Surgeon sits just after Doctor, so at the same priority pawns still tend before they operate.\n\nIn a game that already exists, each pawn starts with their Doctor priority for Surgeon.</DOL_SplitSurgeryTip>
   <DOL_AppliesOnRestart>Applies after restarting the game.</DOL_AppliesOnRestart>
   <DOL_RestartToApply>Restart the game to apply this change.</DOL_RestartToApply>
 </LanguageData>

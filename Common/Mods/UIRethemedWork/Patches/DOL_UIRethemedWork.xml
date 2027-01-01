@@ -9,6 +9,7 @@
     <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Doctor"]/work</xpath>
     <value>
       <DOL_Nurse>1</DOL_Nurse>
+      <DOL_Surgeon>1</DOL_Surgeon>
     </value>
   </Operation>
 
@@ -96,6 +97,7 @@
     <xpath>/Defs/UIRethemed.Work.WorkTemplateDef[defName="UIRethemedWork_Generalist"]/work</xpath>
     <value>
       <Doctor>0</Doctor>
+      <DOL_Surgeon>0</DOL_Surgeon>
       <Cooking>0</Cooking>
       <DOL_Harvest>0</DOL_Harvest>
       <MiscTraining_CombatTraining>0</MiscTraining_CombatTraining>

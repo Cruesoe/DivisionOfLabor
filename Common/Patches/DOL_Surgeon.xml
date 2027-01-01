@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <Operation Class="DivisionOfLabor.PatchOperationSettingGated">
+    <setting>SplitSurgery</setting>
+    <match Class="PatchOperationSequence">
+      <operations>
+
+        <!-- Between Doctor and Nurse, so at the same priority tending still comes before operations, and operations before nursing -->
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs</xpath>
+          <value>
+            <WorkTypeDef>
+              <defName>DOL_Surgeon</defName>
+              <labelShort>surgeon</labelShort>
+              <pawnLabel>Surgeon</pawnLabel>
+              <gerundLabel>operating</gerundLabel>
+              <description>Perform assigned operations on colonists, prisoners and animals.</description>
+              <verb>Operate on</verb>
+              <naturalPriority>1275</naturalPriority>
+              <relevantSkills>
+                <li>Medicine</li>
+              </relevantSkills>
+              <workTags>
+                <li>Caring</li>
+                <li>Commoner</li>
+                <li>AllWork</li>
+              </workTags>
+            </WorkTypeDef>
+          </value>
+        </li>
+
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/WorkGiverDef[defName="DoBillsMedicalHumanOperation" or defName="DoBillsMedicalAnimalOperation" or defName="TakeToBedToOperate"]/workType</xpath>
+          <value>
+            <workType>DOL_Surgeon</workType>
+          </value>
+        </li>
+
+        <!-- Capture Expansion -->
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/WorkGiverDef[defName="CE_DoBillHeldPrisoner"]/workType</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>/Defs/WorkGiverDef[defName="CE_DoBillHeldPrisoner"]/workType</xpath>
+            <value>
+              <workType>DOL_Surgeon</workType>
+            </value>
+          </match>
+        </li>
+
+        <!-- Asimov -->
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/WorkGiverDef[defName="Asimov_DoBillsMedicalAutomatonOperation"]/workType</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>/Defs/WorkGiverDef[defName="Asimov_DoBillsMedicalAutomatonOperation"]/workType</xpath>
+            <value>
+              <workType>DOL_Surgeon</workType>
+            </value>
+          </match>
+        </li>
+
+        <!-- Biotech - mechs that can doctor can also operate -->
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef/race/mechEnabledWorkTypes[li="Doctor"]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThingDef/race/mechEnabledWorkTypes[li="Doctor"]</xpath>
+            <value>
+              <li>DOL_Surgeon</li>
+            </value>
+          </match>
+        </li>
+
+        <!-- Same minimum age as Doctor (10) -->
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef[defName="Human"]/race/lifeStageWorkSettings</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThingDef[defName="Human"]/race/lifeStageWorkSettings</xpath>
+            <value>
+              <DOL_Surgeon>10</DOL_Surgeon>
+            </value>
+          </match>
+        </li>
+
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

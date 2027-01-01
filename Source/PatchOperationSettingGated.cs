@@ -14,12 +14,20 @@ namespace DivisionOfLabor
 
         protected override bool ApplyWorker(XmlDocument xml)
         {
-            if (setting != nameof(DivisionOfLaborSettings.SplitHarvest))
+            bool enabled;
+            switch (setting)
             {
-                Log.Error("[Division of Labor] Unknown patch setting: " + setting);
-                return false;
+                case nameof(DivisionOfLaborSettings.SplitHarvest):
+                    enabled = DivisionOfLaborSettings.SplitHarvest;
+                    break;
+                case nameof(DivisionOfLaborSettings.SplitSurgery):
+                    enabled = DivisionOfLaborSettings.SplitSurgery;
+                    break;
+                default:
+                    Log.Error("[Division of Labor] Unknown patch setting: " + setting);
+                    return false;
             }
-            return !DivisionOfLaborSettings.SplitHarvest || match == null || match.Apply(xml);
+            return !enabled || match == null || match.Apply(xml);
         }
     }
 }
